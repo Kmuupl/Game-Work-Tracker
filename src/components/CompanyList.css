@@ -1,0 +1,66 @@
+.company-list {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.company-list h2 {
+    text-align: center;
+    color: #1a1a2e;
+}
+
+.company-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 1rem;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    transition: 0.2s;
+}
+
+.company-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.company-name {
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.status-btn {
+    min-width: 120px;
+    font-weight: 500;
+    padding: 0.3rem 0.8rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.status-btn:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+
+.status-no {
+    background: #ddd;
+    color: #333;
+}
+
+.status-yes {
+    background: #b8e6b8;
+    color: #1a4d1a;
+}
+
+.status-applied {
+    background: #a0c4ff;
+    color: #00337a;
+}
+
+.status-responded {
+    background: #ffe0a3;
+    color: #7a4d00;
+}

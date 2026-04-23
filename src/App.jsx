@@ -1,122 +1,90 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { useState, useEffect } from "react";
+import CompanyList from "./components/CompanyList";
+import ApplicationsList from "./components/ApplicationsList";
+import StatsDashboard from "./components/StatsDashboard";
+import defaultCompanies from "./data/companies";
+import {
+  loadCompanies,
+  saveCompanies,
+  loadApplications,
+  saveApplications,
+} from "./utils/storage";
+import "./App.css";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [companies, setCompanies] = useState(() => {
+    return loadCompanies() || defaultCompanies;
+  });
+  const [applications, setApplications] = useState(loadApplications);
+  const [tab, setTab] = useState("companies");
+
+  const handleDeleteApplication = (id) => {
+    const updated = applications.filter(app => app.id !== id);
+    setApplications(updated);
+  };
+
+  useEffect(() => {
+    saveCompanies(companies);
+  }, [companies]);
+
+  useEffect(() => {
+    saveApplications(applications);
+  }, [applications]);
+
+  const handleResetCompanies = () => {
+    if (window.confirm("Reset all company statuses to 'Not checked'?")) {
+      setCompanies(defaultCompanies.map((c) => ({ ...c, status: "no" })));
+    }
+  };
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className="app">
+      <header>
+        <h1>Mini ATS</h1>
+        <p className="subtitle">Job Search Control System</p>
+        <nav className="tabs">
+          <button
+            className={tab === "companies" ? "active" : ""}
+            onClick={() => setTab("companies")}
+          >
+            🏢 Daily Scan
+          </button>
+          <button
+            className={tab === "applications" ? "active" : ""}
+            onClick={() => setTab("applications")}
+          >
+            📬 Applications
+          </button>
+        </nav>
+      </header>
 
-      <div className="ticks"></div>
+      {tab === "companies" ? (
+        <>
+          <CompanyList companies={companies} onUpdate={setCompanies} />
+          <button className="reset-btn" onClick={handleResetCompanies}>
+            🔄 Reset Companies
+          </button>
+        </>
+      ) : (
+        <>
+          <StatsDashboard applications={applications} />
+          <ApplicationsList
+            applications={applications}
+            onUpdate={setApplications}
+            onDelete={handleDeleteApplication}
+            companies={companies}
+          />
+        </>
+      )}
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      <footer style={{ textAlign: "center", marginTop: "2rem", opacity: "0.7" }}>
+        <div className="pixel-art"></div>
+        <p style={{ fontSize: "0.75rem", color: "#888", marginTop: "0.5rem" }}>
+          Job Hunt Simulator MVP
+        </p>
+      </footer>
+    </div>
+  );
 }
 
-export default App
+export default App;

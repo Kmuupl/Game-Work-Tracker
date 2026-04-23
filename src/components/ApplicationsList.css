@@ -1,0 +1,97 @@
+.applications-list {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.applications-list h2 {
+    text-align: center;
+    color: #1a1a2e;
+}
+
+.add-btn {
+    display: block;
+    margin: 0 auto 1rem;
+    background: #1a1a2e;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0.45rem 1.2rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.add-btn:hover {
+    background: #2c2c54;
+}
+
+.app-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    justify-content: center;
+    background: white;
+    padding: 0.8rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.app-form input,
+.app-form select,
+.app-form button {
+    padding: 0.3rem 0.6rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+.app-form select {
+    background: white;
+}
+
+.app-form button {
+    background: #1a1a2e;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.app-form button:hover {
+    background: #2c2c54;
+}
+
+.app-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 1rem;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    transition: 0.2s;
+    gap: 1rem;
+}
+
+.app-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.app-info {
+    flex: 1;
+}
+
+.app-item select {
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    font-size: 0.85rem;
+    font-weight: 500;
+    border: none;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #1a1a2e;
+}
