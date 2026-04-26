@@ -14,6 +14,7 @@ const companies = [
   { id: 13, name: "Artifex Mundi", status: "no" },
   { id: 14, name: "Unit 4", status: "no" },
   { id: 15, name: "Asseco", status: "no" },
+  { id: 16, name: "EPAM Systems", status: "no" },
 ];
 
 export default companies;
