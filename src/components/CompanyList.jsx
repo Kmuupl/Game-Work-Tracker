@@ -26,7 +26,7 @@ export default function CompanyList({ companies, onUpdate }) {
 
     return (
         <div className="company-list">
-            <h2>🎯 Daily Market Scan</h2>
+            <h2>Daily Market Scan</h2>
             <ul>
                 {companies.map((c) => (
                     <li key={c.id} className="company-item">

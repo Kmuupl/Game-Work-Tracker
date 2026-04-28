@@ -3,7 +3,7 @@ const companies = [
   { id: 2, name: "Ten Square Games", status: "no" },
   { id: 3, name: "BoomBit", status: "no" },
   { id: 4, name: "The Knights of Unity", status: "no" },
-  { id: 5, name: "Objectivity", status: "no" },
+  { id: 5, name: "Accenture", status: "no" },
   { id: 6, name: "Sii Poland", status: "no" },
   { id: 7, name: "Avenga", status: "no" },
   { id: 8, name: "Tietoevry", status: "no" },
